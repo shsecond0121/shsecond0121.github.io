@@ -2,7 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shsecond — 개인 포트폴리오</title><meta name="description" content="Shsecond의 약력, 기술 스택, 활동과 프로젝트 기술서">
 <link rel="icon" href="assets/logo.png?v=1219ea41d3"><link rel="stylesheet" href="style.css">
-<script defer src="shared-projects.js"></script><script defer src="content.js"></script><script defer src="site.js"></script></head><body>
+<script src="lang.js"></script><script defer src="site.js"></script></head><body>
+
+<div class="lang-switch" role="group" aria-label="언어 선택"><button type="button" data-lang="ko" lang="ko">KO</button><button type="button" data-lang="en" lang="en">EN</button></div>
 
 <button class="menu-btn" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="drawerBg" title="메뉴">
     <span></span><span></span><span></span>
@@ -14,17 +16,17 @@
         <div class="lc-sub">Portfolio</div>
         <div class="svc-grid" id="drawerLinks">
             <a class="svc" href="https://github.com/shsecond0121" target="_blank" rel="noopener"><img class="github-mark" src="assets/github.svg" alt=""> GitHub</a>
-            <a class="svc" href="https://blog.naver.com/dlthgml0121" target="_blank" rel="noopener">블로그</a>
+            <a class="svc" href="https://blog.naver.com/dlthgml0121" target="_blank" rel="noopener" data-i18n>블로그</a>
         </div>
     </div>
 </div>
 
 <nav class="page-ind" aria-label="현재 섹션">
     <a href="#hero" data-sec="hero" data-idx="0" class="active">Home</a>
-    <a href="#about" data-sec="about" data-idx="1">약력</a>
-    <a href="#skills" data-sec="skills" data-idx="2">기술</a>
-    <a href="#exp" data-sec="exp" data-idx="3">경력</a>
-    <a href="#projects" data-sec="projects" data-idx="4">프로젝트</a>
+    <a href="#about" data-sec="about" data-idx="1" data-i18n>약력</a>
+    <a href="#skills" data-sec="skills" data-idx="2" data-i18n>기술</a>
+    <a href="#exp" data-sec="exp" data-idx="3" data-i18n>경력</a>
+    <a href="#projects" data-sec="projects" data-idx="4" data-i18n>프로젝트</a>
 </nav>
 
 <div class="page">
@@ -32,25 +34,25 @@
 
 <section class="hero" id="hero">
     <div class="bg" aria-hidden="true"></div>
-    <div class="logo"><img src="assets/logo.png?v=1219ea41d3" alt="Shsecond" style="height: 41px;"></div>
+    <a class="logo" href="#hero" title="Home"><img src="assets/logo.png?v=1219ea41d3" alt="Shsecond Home" style="height: 41px;"></a>
     <div class="hero-content">
         <div class="hero-left reveal">
             <h1 id="heroTitle">사이버보안 전공 이소희</h1>
             <p class="desc" id="heroDesc">서울여자대학교에서 사이버보안을 전공하고, 지능정보보호학부에서 연구하고 있습니다.</p>
-            <a href="#exp" class="cta">경력 보러 가기 →</a>
+            <a href="#exp" class="cta" data-i18n>경력 보러 가기 →</a>
         </div>
         <div class="hero-right reveal">
             <div class="stat">
-                <div class="label">컴퓨터를 시작한 지</div>
-                <div class="number"><span class="count" data-target="0">0</span><small>년</small></div>
+                <div class="label" data-i18n>컴퓨터를 시작한 지</div>
+                <div class="number"><span class="count" data-target="0">0</span><small data-i18n>년</small></div>
             </div>
             <div class="stat">
-                <div class="label">프로젝트의 수</div>
-                <div class="number"><span class="count" data-target="0">0</span><small>개</small></div>
+                <div class="label" data-i18n>프로젝트의 수</div>
+                <div class="number"><span class="count" data-target="0">0</span><small data-i18n>개</small></div>
             </div>
             <div class="stat">
-                <div class="label">경험 및 활동</div>
-                <div class="number"><span class="count" data-target="0">0</span><small>개</small></div>
+                <div class="label" data-i18n>경험 및 활동</div>
+                <div class="number"><span class="count" data-target="0">0</span><small data-i18n>개</small></div>
             </div>
         </div>
     </div>
@@ -65,8 +67,8 @@
 
 
 <section class="sec" id="about">
-    <div class="sec-label reveal">인적사항</div>
-    <h2 class="sec-h reveal">약력 소개</h2>
+    <div class="sec-label reveal" data-i18n>인적사항</div>
+    <h2 class="sec-h reveal" data-i18n>약력 소개</h2>
     <div class="about-cols">
         <div class="about-text reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
             <img src="assets/profile.png" alt="Shsecond 증명사진" class="profile-photo" id="aboutPhoto">
@@ -85,8 +87,8 @@
 
 
 <section class="sec" id="skills">
-    <div class="sec-label reveal">기술 역량</div>
-    <h2 class="sec-h reveal">기술 스택</h2>
+    <div class="sec-label reveal" data-i18n>기술 역량</div>
+    <h2 class="sec-h reveal" data-i18n>기술 스택</h2>
     <div id="skillsWrap"></div>
 </section>
 
@@ -94,8 +96,8 @@
 
 
 <section class="sec" id="exp">
-    <div class="sec-label reveal">경험 및 활동</div>
-    <h2 class="sec-h reveal">세부 경력</h2>
+    <div class="sec-label reveal" data-i18n>경험 및 활동</div>
+    <h2 class="sec-h reveal" data-i18n>세부 경력</h2>
     <div class="tl-layout reveal">
     <div class="tl-years" id="tlYears"></div>
     <div class="tl-content" id="tlContent"></div>
@@ -106,8 +108,8 @@
 
 
 <section class="sec" id="projects">
-    <div class="sec-label reveal">프로젝트 기술서</div>
-    <h2 class="sec-h reveal">프로젝트</h2>
+    <div class="sec-label reveal" data-i18n>프로젝트 기술서</div>
+    <h2 class="sec-h reveal" data-i18n>프로젝트</h2>
     <div class="pj-filters reveal" id="pjFilters"></div>
     <div class="pj-subfilters" id="pjSubFilters" style="display:none"></div>
     <div class="pj-cards reveal" id="pjCards"></div>
@@ -136,7 +138,7 @@
             <div class="g-thumbs" id="dgThumbs"></div>
         </div>
         <div class="md" id="dContent"></div>
-        <div class="d-foot"><a rel="noopener" id="dPermalink" href="#" target="_blank">단독 페이지로 열기 ↗</a></div>
+        <div class="d-foot"><a rel="noopener" id="dPermalink" href="#" target="_blank" data-i18n>단독 페이지로 열기 ↗</a></div>
     </div>
 </div>
 

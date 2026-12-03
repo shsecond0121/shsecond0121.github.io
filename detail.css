@@ -116,3 +116,8 @@ footer img{height:22px;opacity:.2}
     .wrap{padding:36px 1.4rem 60px}
     .topbar{padding:14px 1.4rem}
 }
+
+.lang-switch{display:flex;justify-content:flex-end;gap:2px}
+.lang-switch button{border:none;background:none;cursor:pointer;font:inherit;font-size:.74rem;font-weight:600;letter-spacing:.06em;padding:4px 6px;color:rgba(22,22,22,.4);transition:color .2s}
+.lang-switch button:hover,.lang-switch button[aria-pressed="true"]{color:#191919}
+.lang-switch button+button::before{content:'';display:inline-block;width:1px;height:.7em;background:rgba(22,22,22,.25);margin-right:8px;vertical-align:-1px}

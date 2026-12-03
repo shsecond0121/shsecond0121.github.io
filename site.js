@@ -33,11 +33,11 @@ function applyTlColor(yr){
 
 function careerLi(c,showYear){
     const yr=showYear?' <span style="color:rgba(22,22,22,0.25);font-size:0.7rem;">'+c.year+'</span>':'';
-    const month=c.date ? Number(c.date.slice(5,7))+'월' : (c.dateLabel||'월 미상');
+    const month=c.date ? monthLabel(c.date) : (c.dateLabel||t('월 미상'));
     const prefix=showYear ? '' : '<span class="tl-month">'+month+'</span> ';
     const has=c.content&&c.content.trim();
     const body=c.featured?'<strong style="color:#191919;">'+esc(c.title)+'</strong>':esc(c.title);
-    if(has)return '<li class="tl-clk" role="button" tabindex="0" data-id="'+c.id+'" title="자세히 보기">'+prefix+body+yr+' <span class="tl-more">↗</span></li>';
+    if(has)return '<li class="tl-clk" role="button" tabindex="0" data-id="'+c.id+'" title="'+t('자세히 보기')+'">'+prefix+body+yr+' <span class="tl-more">↗</span></li>';
     return '<li>'+prefix+body+yr+'</li>';
 }
 
@@ -47,11 +47,11 @@ function renderTimeline(careers){
     const tlYears=document.getElementById('tlYears');
     const tlContent=document.getElementById('tlContent');
 
-    tlYears.innerHTML='<button class="tl-yr active" data-year="core">핵심경력</button>'
+    tlYears.innerHTML='<button class="tl-yr active" data-year="core">'+t('핵심경력')+'</button>'
         +years.map(y=>'<button class="tl-yr" data-year="'+y+'" style="--c:'+yrC[y]+'">'+y+'</button>').join('');
 
     const featured=careers.filter(c=>c.featured);
-    let html='<div class="tl-panel active" data-year="core"><h3 class="core-title">핵심경력</h3><ul>'
+    let html='<div class="tl-panel active" data-year="core"><h3 class="core-title">'+t('핵심경력')+'</h3><ul>'
         +featured.map(c=>careerLi(c,true)).join('')+'</ul></div>';
     years.forEach(y=>{
         const items=careers.filter(c=>c.year===y).sort((a,b)=>{
@@ -81,10 +81,10 @@ function renderTimeline(careers){
 
 // 수상명 → 메달 (대상·금상 🥇 / 은상 🥈 / 동상 🥉 / 장려·입선 🏅 / 그 외 🏆)
 function awardIcon(award){
-    if(/대상|금상|최우수|1등/.test(award))return '\u{1F947}';
-    if(/은상|2등/.test(award))return '\u{1F948}';
-    if(/동상|3등/.test(award))return '\u{1F949}';
-    if(/장려|입선|특별/.test(award))return '\u{1F3C5}';
+    if(/대상|금상|최우수|1등|Grand|Gold|First|1st/i.test(award))return '\u{1F947}';
+    if(/은상|2등|Silver|Second|2nd/i.test(award))return '\u{1F948}';
+    if(/동상|3등|Bronze|Third|3rd/i.test(award))return '\u{1F949}';
+    if(/장려|입선|특별|Honorable|Merit|Special|Encouragement/i.test(award))return '\u{1F3C5}';
     return '\u{1F3C6}';
 }
 
@@ -97,12 +97,12 @@ function renderProjects(projects){
     // 필터 칩: 기본(전체/대표/수상) + 분야/목적은 누르면 아래로 펼쳐짐
     const groups={field:[...new Set(list.map(p=>p.field).filter(Boolean))],
                   purpose:[...new Set(list.map(p=>p.purpose).filter(Boolean))]};
-    const groupLabel={field:'분야',purpose:'목적'};
+    const groupLabel={field:t('분야'),purpose:t('목적')};
     const chip=(kind,value,label)=>{
         const active=pjState.kind===kind&&pjState.value===value;
         return '<button class="pj-filter'+(active?' active':'')+'" data-kind="'+kind+'" data-value="'+esc(value||'')+'">'+label+'</button>';
     };
-    let html=chip('all',null,'전체')+chip('featured',null,'★ 대표')+chip('award',null,'&#127942; 수상');
+    let html=chip('all',null,t('전체'))+chip('featured',null,t('★ 대표'))+chip('award',null,'&#127942; '+t('수상'));
     for(const g of ['field','purpose']){
         if(!groups[g].length)continue;
         const selected=pjState.kind===g?pjState.value:null;
@@ -157,7 +157,7 @@ function renderProjects(projects){
             :'<div class="pjc-art '+esc(p.art)+'" aria-hidden="true">'+esc(p.mark)+'</div>';
         const award=p.award?'<span class="pjc-award">'+awardIcon(p.award)+' '+esc(p.award)+'</span>':'';
         const tags=award+(p.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('');
-        return '<a class="pjc" href="detail.html?project='+p.id+'" data-id="'+p.id+'">'+img+'<div class="pjc-body"><div class="pjc-year'+(p.featured?' featured':'')+'">'+p.year+'</div>'
+        return '<a class="pjc" href="'+withLang('detail.html?project='+p.id)+'" data-id="'+p.id+'">'+img+'<div class="pjc-body"><div class="pjc-year'+(p.featured?' featured':'')+'">'+p.year+'</div>'
             +'<h3>'+esc(p.title)+'</h3><p>'+esc(p.description||'')+'</p>'
             +'<div class="pjc-tags">'+tags+'</div></div></a>';
     }).join('');
@@ -174,8 +174,8 @@ function renderProjects(projects){
     if(pjState.kind==='all'&&list.filter(p=>p.featured).length&&hiddenCount>0){
         more.style.display='block';
         document.getElementById('pjMoreBtn').textContent=pjState.showAll
-            ?'대표 프로젝트만 보기 ↑'
-            :'전체 '+list.length+'개 보기 ↓';
+            ?t('대표 프로젝트만 보기 ↑')
+            :t('전체 {n}개 보기 ↓',{n:list.length});
     }else{
         more.style.display='none';
     }
@@ -280,7 +280,7 @@ drawer.addEventListener('click',event=>{
 function showRecord(kind,id,push){
     const item=detailRecord(kind,id);
     if(!item) return;
-    const permalink='detail.html?'+kind+'='+id;
+    const permalink=withLang('detail.html?'+kind+'='+id);
     fillDetail(item,{year:'dYear',title:'dTitle',description:'dDesc',tags:'dTags',body:'dContent'});
     get('dPermalink').href=permalink;
     returnFocus=document.activeElement;
@@ -332,8 +332,8 @@ const facts = [
     ['이름',portfolio.profile.name],
     ['출생',portfolio.profile.birth],
     ['학력',portfolio.profile.education],
-    ['전공',portfolio.profile.major+'\n'+portfolio.profile.specialization+' 심화전공'],
-    ['대표경력',portfolio.experience.filter(item=>item.featured).map(item=>item.period+' · '+item.title+(item.advisor?' (지도교수 '+item.advisor+')':''))],
+    ['전공',portfolio.profile.major+'\n'+portfolio.profile.specialization+t(' 심화전공')],
+    ['대표경력',portfolio.experience.filter(item=>item.featured).map(item=>item.period+' · '+item.title+(item.advisor?t(' (지도교수 ')+item.advisor+')':''))],
     ['자격증',portfolio.certificates.map(item=>item.title).join('\n')],
     ['포지션',portfolio.profile.position]
 ];
@@ -341,13 +341,13 @@ for(const [key,value] of facts){
     const row=get('aboutTable').insertRow();
     if(key==='자격증') row.id='certificates';
     const label=document.createElement('th');
-    label.scope='row';label.textContent=key;row.append(label);
+    label.scope='row';label.textContent=t(key);row.append(label);
     const cell=row.insertCell();
     if(key==='대표경력'){
         const list=document.createElement('ul');
         list.className='profile-careers';
         list.tabIndex=0;
-        list.setAttribute('aria-label','대표경력');
+        list.setAttribute('aria-label',t('대표경력'));
         for(const title of value){
             const item=document.createElement('li');
             item.textContent=title;
@@ -374,3 +374,4 @@ if(!reduceMotion.matches) startCounts();
 renderSkills(portfolio.skills);
 renderTimeline(careers);
 renderProjects(projects);
+applyI18n();
