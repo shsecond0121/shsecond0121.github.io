@@ -1,0 +1,118 @@
+/* 나눔스퀘어 네오
+   네이버 배포 CSS(nanum-square-neo.css)는 굵기마다 패밀리명이 달라(NanumSquareNeoBold 등)
+   font-weight 로 굵기를 고를 수 없다. 한 패밀리('NanumSquare Neo')에 굵기별 파일을 묶어 직접 선언한다.
+   예전에 쓰던 URL "css/NanumSquare Neo.css" 는 404 라 폰트가 아예 안 먹고 있었다.
+   500 은 400, 600 은 700 파일로 그려진다 (브라우저 굵기 매칭 규칙). */
+@font-face { font-family: 'NanumSquare Neo'; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-aLt.woff) format('woff'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'NanumSquare Neo'; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff) format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'NanumSquare Neo'; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff) format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'NanumSquare Neo'; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff) format('woff'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'NanumSquare Neo'; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-eHv.woff) format('woff'); font-weight: 900; font-display: swap; }
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'NanumSquare Neo',-apple-system,'Helvetica Neue',sans-serif;
+    background:#ffffff;color:#191919;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+a{color:#383838;text-decoration:none}
+
+.topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(242,242,242,.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(22,22,22,.04);
+}
+.back{
+    font-size:.78rem;color:rgba(22,22,22,.45);transition:color .2s;
+}
+.back:hover{color:#191919}
+.topbar img{height:26px}
+.topbar .spacer{width:90px}
+
+.wrap{max-width:840px;margin:0 auto;padding:56px 6vw 80px}
+
+.pj-year{font-size:.72rem;font-weight:700;color:#383838;letter-spacing:.08em;margin-bottom:10px}
+h1{font-size:2rem;font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin-bottom:14px}
+.pj-desc{font-size:.92rem;color:rgba(22,22,22,.45);line-height:1.7;margin-bottom:18px}
+.pj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
+.pj-tags span{font-size:.68rem;font-weight:500;padding:4px 11px;border-radius:6px;background:rgba(22,22,22,.08);color:#383838}
+.pj-links{display:flex;gap:10px;margin-bottom:8px}
+.pj-links a{
+    font-size:.74rem;padding:8px 18px;border-radius:100px;
+    background:rgba(22,22,22,.05);border:1px solid rgba(22,22,22,.08);
+    color:rgba(22,22,22,.7);transition:all .2s;
+}
+.pj-links a:hover{background:rgba(22,22,22,.1);color:#191919}
+
+.divider{height:1px;background:rgba(22,22,22,.05);margin:34px 0}
+
+/* gallery */
+.gallery{margin-bottom:8px}
+.g-main{
+    width:100%;max-height:480px;object-fit:contain;
+    border-radius:14px;border:1px solid rgba(22,22,22,.06);
+    background:rgba(22,22,22,.02);
+    cursor:zoom-in;
+}
+.g-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.g-thumbs img{
+    width:84px;height:60px;object-fit:cover;border-radius:8px;
+    border:2px solid transparent;cursor:pointer;opacity:.55;transition:all .2s;
+}
+.g-thumbs img:hover{opacity:.85}
+.g-thumbs img.active{border-color:#383838;opacity:1}
+
+/* lightbox */
+.lightbox{
+    position:fixed;inset:0;z-index:50;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(242,242,242,.85);backdrop-filter:blur(6px);cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:10px}
+
+/* markdown */
+.md{font-size:.92rem;line-height:1.85;color:rgba(22,22,22,.6)}
+.md h1,.md h2,.md h3,.md h4{color:rgba(22,22,22,.92);font-weight:700;margin:1.8em 0 .6em;line-height:1.4}
+.md h1{font-size:1.45rem}
+.md h2{font-size:1.2rem;padding-bottom:.4em;border-bottom:1px solid rgba(22,22,22,.06)}
+.md h3{font-size:1.02rem}
+.md p{margin:.8em 0}
+.md ul,.md ol{margin:.8em 0;padding-left:1.5em}
+.md li{margin:.3em 0}
+.md strong{color:rgba(22,22,22,.85)}
+.md a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(22,22,22,.35)}
+.md code{
+    font-family:Consolas,'SF Mono',monospace;font-size:.84em;
+    padding:2px 7px;border-radius:5px;background:rgba(22,22,22,.07);color:#626262;
+}
+.md pre{
+    margin:1em 0;padding:16px 18px;border-radius:10px;overflow-x:auto;
+    background:rgba(242,242,242,.35);border:1px solid rgba(22,22,22,.05);
+}
+.md pre code{padding:0;background:none;color:rgba(22,22,22,.75)}
+.md blockquote{
+    margin:1em 0;padding:.2em 1.2em;
+    border-left:3px solid rgba(22,22,22,.4);color:rgba(22,22,22,.45);
+}
+.md img{max-width:100%;border-radius:10px;border:1px solid rgba(22,22,22,.06);margin:.6em 0}
+.md hr{border:none;height:1px;background:rgba(22,22,22,.07);margin:2em 0}
+.md table{border-collapse:collapse;margin:1em 0;width:100%}
+.md th,.md td{padding:8px 12px;border:1px solid rgba(22,22,22,.08);font-size:.85rem}
+.md th{background:rgba(22,22,22,.04);color:rgba(22,22,22,.8)}
+
+.empty{color:rgba(22,22,22,.25);font-size:.85rem;text-align:center;padding:40px 0}
+.err{text-align:center;padding:120px 20px}
+.err h2{font-size:1.2rem;margin-bottom:10px}
+.err p{color:rgba(22,22,22,.35);font-size:.85rem}
+
+footer{text-align:center;padding:40px 0 30px}
+footer img{height:22px;opacity:.2}
+
+@media(max-width:600px){
+    h1{font-size:1.45rem}
+    .wrap{padding:36px 1.4rem 60px}
+    .topbar{padding:14px 1.4rem}
+}
